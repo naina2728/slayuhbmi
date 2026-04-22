@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI but make it fashion ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #ff2d78;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --yellow: #fbbf24;
+      --green: #10b981;
+      --bg: #0a0a0f;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f0f5;
+      --muted: #888;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* animated blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--pink); top: -120px; left: -120px; animation-duration: 10s; }
+    .blob-2 { width: 400px; height: 400px; background: var(--purple); bottom: -100px; right: -100px; animation-duration: 14s; }
+    .blob-3 { width: 300px; height: 300px; background: var(--cyan); top: 40%; left: 50%; animation-duration: 9s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* header */
+    .header { text-align: center; margin-bottom: 2.5rem; }
+    .header .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.6rem;
+    }
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 0%, #d8b4fe 50%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header p {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    /* card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* toggle */
+    .unit-toggle {
+      display: flex;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 1.75rem;
+      gap: 4px;
+    }
+    .unit-toggle button {
+      flex: 1;
+      padding: 0.55rem;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .unit-toggle button.active {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+    }
+
+    /* inputs */
+    .field { margin-bottom: 1.25rem; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .field label span { color: var(--purple); }
+
+    .input-row { display: grid; gap: 0.75rem; }
+    .input-row.two { grid-template-columns: 1fr 1fr; }
+
+    .input-wrap { position: relative; }
+    .input-wrap input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 3rem 0.85rem 1rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -moz-appearance: textfield;
+    }
+    .input-wrap input::-webkit-outer-spin-button,
+    .input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .input-wrap input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.15);
+    }
+    .input-wrap input::placeholder { color: rgba(255,255,255,0.2); }
+    .unit-label {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* gender select */
+    .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .gender-btn {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .gender-btn:hover { border-color: var(--purple); color: var(--text); }
+    .gender-btn.active {
+      border-color: var(--pink);
+      background: rgba(255,45,120,0.12);
+      color: var(--pink);
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 1.75rem;
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 60%, #6366f1 100%);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(168,85,247,0.35);
+    }
+    .cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(168,85,247,0.5); }
+    .cta:active { transform: translateY(0); }
+
+    /* result */
+    .result {
+      margin-top: 1.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      display: none;
+      animation: fadeUp 0.5s ease both;
+    }
+    .result.show { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-hero {
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .result-hero .bmi-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff, var(--accent-color, var(--purple)));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .result-hero .bmi-label {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+    }
+
+    /* meter */
+    .bmi-meter {
+      padding: 0 2rem 1.5rem;
+    }
+    .meter-track {
+      height: 8px;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #06b6d4 0%, #10b981 25%, #fbbf24 55%, #f97316 75%, #ef4444 100%);
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+    .meter-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.3), 0 2px 8px rgba(0,0,0,0.4);
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: left 0.8s cubic-bezier(.34,1.56,.64,1);
+    }
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* compliment */
+    .compliment-box {
+      margin: 0 1rem 1rem;
+      padding: 1.25rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .compliment-box .vibe-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-color, var(--purple));
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* plan */
+    .plan-box {
+      margin: 0 1rem 1.5rem;
+      padding: 1.25rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+    }
+    .plan-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .plan-item {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      align-items: flex-start;
+    }
+    .plan-item:last-child { margin-bottom: 0; }
+    .plan-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.07);
+    }
+    .plan-text { font-size: 0.88rem; line-height: 1.5; color: rgba(240,240,245,0.8); }
+    .plan-text strong { color: var(--text); display: block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem; color: var(--muted); }
+
+    /* reset */
+    .reset-btn {
+      display: block;
+      margin: 0 1rem 1.5rem;
+      width: calc(100% - 2rem);
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .reset-btn:hover { border-color: var(--purple); color: var(--text); }
+
+    /* error */
+    .error-msg {
+      color: var(--pink);
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+      text-align: center;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="wrapper">
+    <header class="header">
+      <div class="tag">✦ no cap health check ✦</div>
+      <h1>BMI but make<br/>it fashion ✨</h1>
+      <p>drop your stats bestie, we gotchu fr</p>
+    </header>
+
+    <div class="card">
+      <!-- unit toggle -->
+      <div class="unit-toggle">
+        <button class="active" onclick="setUnit('metric')" id="btn-metric">metric (kg/cm)</button>
+        <button onclick="setUnit('imperial')" id="btn-imperial">imperial (lbs/ft)</button>
+      </div>
+
+      <!-- age -->
+      <div class="field">
+        <label>age <span>✦</span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input type="number" id="age" placeholder="22" min="10" max="100" />
+            <span class="unit-label">yrs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- gender -->
+      <div class="field">
+        <label>vibe <span>✦</span></label>
+        <div class="gender-grid">
+          <button class="gender-btn active" data-g="female" onclick="setGender(this)">she/her 💅</button>
+          <button class="gender-btn" data-g="male" onclick="setGender(this)">he/him 🤙</button>
+          <button class="gender-btn" data-g="nb" onclick="setGender(this)">they/them ✨</button>
+          <button class="gender-btn" data-g="decline" onclick="setGender(this)">prefer not 🖤</button>
+        </div>
+      </div>
+
+      <!-- height -->
+      <div class="field">
+        <label>height <span>✦</span></label>
+        <div class="input-row two" id="height-fields-metric">
+          <div class="input-wrap">
+            <input type="number" id="height-cm" placeholder="165" />
+            <span class="unit-label">cm</span>
+          </div>
+        </div>
+        <div class="input-row two" id="height-fields-imperial" style="display:none">
+          <div class="input-wrap">
+            <input type="number" id="height-ft" placeholder="5" />
+            <span class="unit-label">ft</span>
+          </div>
+          <div class="input-wrap">
+            <input type="number" id="height-in" placeholder="5" />
+            <span class="unit-label">in</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- weight -->
+      <div class="field">
+        <label>weight <span>✦</span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input type="number" id="weight-kg" placeholder="60" />
+            <span class="unit-label" id="wt-unit">kg</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="error-msg" id="error-msg">bestie fill everything in first 😭</p>
+
+      <button class="cta" onclick="calculate()">slay & calculate 💅</button>
+    </div>
+
+    <!-- result -->
+    <div class="result" id="result">
+      <div class="result-hero" id="result-hero">
+        <div class="bmi-num" id="bmi-display">--</div>
+        <div class="bmi-label" id="bmi-cat">--</div>
+      </div>
+      <div class="bmi-meter">
+        <div class="meter-track">
+          <div class="meter-dot" id="meter-dot" style="left:0%"></div>
+        </div>
+        <div class="meter-labels">
+          <span>underweight</span>
+          <span>healthy</span>
+          <span>over</span>
+          <span>obese</span>
+        </div>
+      </div>
+      <div class="compliment-box" id="compliment-box">
+        <span class="vibe-tag" id="vibe-tag"></span>
+        <span id="compliment-text"></span>
+      </div>
+      <div class="plan-box" id="plan-box" style="display:none">
+        <h3 id="plan-title"></h3>
+        <div id="plan-items"></div>
+      </div>
+      <button class="reset-btn" onclick="reset()">recalculate 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    let unit = 'metric';
+    let gender = 'female';
+
+    function setUnit(u) {
+      unit = u;
+      document.getElementById('btn-metric').classList.toggle('active', u === 'metric');
+      document.getElementById('btn-imperial').classList.toggle('active', u === 'imperial');
+      document.getElementById('height-fields-metric').style.display = u === 'metric' ? '' : 'none';
+      document.getElementById('height-fields-imperial').style.display = u === 'imperial' ? 'grid' : 'none';
+      document.getElementById('wt-unit').textContent = u === 'metric' ? 'kg' : 'lbs';
+      document.querySelector('#weight-kg').placeholder = u === 'metric' ? '60' : '132';
+    }
+
+    function setGender(el) {
+      document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      gender = el.dataset.g;
+    }
+
+    function calculate() {
+      const age = parseFloat(document.getElementById('age').value);
+      const weightRaw = parseFloat(document.getElementById('weight-kg').value);
+      let heightM;
+
+      if (unit === 'metric') {
+        const cm = parseFloat(document.getElementById('height-cm').value);
+        if (!cm || isNaN(cm)) return showError();
+        heightM = cm / 100;
+      } else {
+        const ft = parseFloat(document.getElementById('height-ft').value) || 0;
+        const inches = parseFloat(document.getElementById('height-in').value) || 0;
+        const totalIn = ft * 12 + inches;
+        if (!totalIn) return showError();
+        heightM = totalIn * 0.0254;
+      }
+
+      const weightKg = unit === 'metric' ? weightRaw : weightRaw * 0.453592;
+
+      if (!age || isNaN(age) || !weightRaw || isNaN(weightRaw) || !heightM) return showError();
+
+      document.getElementById('error-msg').classList.remove('show');
+
+      const bmi = weightKg / (heightM * heightM);
+      showResult(bmi, age, weightKg, heightM);
+    }
+
+    function showError() {
+      document.getElementById('error-msg').classList.add('show');
+    }
+
+    const COMPLIMENTS = {
+      underweight: [
+        "okay so your bones said elegance but bestie your body is literally gasping for nutrients rn 💀 we love the lean but feed yourself queen",
+        "you're giving very 'forgot to eat because i was manifesting' energy and we need to address that immediately bestie 🍜",
+        "the vibes are immaculate but your BMI said 'main character who skips meals' and that era is OVER hun 🫶",
+      ],
+      normal: [
+        "NOT YOU ABSOLUTELY EATING AND LEAVING NO CRUMBS 😭🔥 your BMI is literally thriving bestie we are SO proud",
+        "you understood the assignment COMPLETELY. your body is in its villain era (healthy edition) and we're obsessed 💅✨",
+        "okay bestie the numbers DO NOT LIE — you are literally built different and we mean that in the most scientific way possible 🧬💜",
+        "the audacity to be this healthy?? we're shaking. we're crying. we're putting you in a museum 🏛️",
+      ],
+      overweight: [
+        "okay so your body is going through a main-character arc rn and bestie the next chapter is your GLOW UP era 👑",
+        "you've got the personality, the drip, the vibes — and your body is literally just asking for a little plot twist 🤌 we're rooting for you",
+        "bestie ur literally one lifestyle reset away from absolutely snapping and we BELIEVE in you no cap 🔥",
+      ],
+      obese: [
+        "okay real talk? your body is literally sending a dm that says 'please help me' and you're finally opening it — that's already iconic 💌",
+        "the fact that you're here checking means you actually care and that's the most main character thing you could do rn 🫶",
+        "it's not about aesthetics bestie — your organs want to thrive and they DESERVE to. let's get them together 💪✨",
+      ]
+    };
+
+    const PLANS = {
+      underweight: {
+        title: "your glow-up eating plan bestie 🍽️",
+        items: [
+          { icon: "🍳", title: "Caloric Surplus", text: "Eat 300-500 more calories than you burn daily. Think nutrient-dense, not junk — avocado toast era has arrived." },
+          { icon: "💪", title: "Strength Train", text: "Hit resistance training 3x a week. Build muscle, not just fat. We're sculpting a MASTERPIECE." },
+          { icon: "🥑", title: "Protein Everything", text: "Aim for 1.2–1.6g of protein per kg of body weight. Eggs, Greek yogurt, legumes — romanticize your meals." },
+          { icon: "😴", title: "Sleep to Grow", text: "7-9 hours is non-negotiable. Your body literally builds itself while you sleep — rest is the glow-up." },
+          { icon: "🩺", title: "Get Checked", text: "If it's not lifestyle, it could be thyroid or something else. Doctor's appointment? Era of taking care of yourself." },
+        ]
+      },
+      overweight: {
+        title: "the plot twist plan 🔄",
+        items: [
+          { icon: "🥗", title: "Caloric Deficit", text: "Eat 300-500 fewer calories than you burn. No need to starve — just outsmart your portions bestie." },
+          { icon: "🚶", title: "Move Your Body", text: "150+ mins of cardio a week. Walking counts! A walk with your fav podcast? That's called thriving." },
+          { icon: "💧", title: "Hydration Era", text: "2-3L of water daily. Half the time we're not hungry, we're just dehydrated and confused fr." },
+          { icon: "📵", title: "No Mindless Eating", text: "Put the phone down during meals. Eat slow. Let your brain catch up — it takes 20 mins to feel full." },
+          { icon: "🍚", title: "Portion Control", text: "Same foods, smaller portions to start. You're not quitting, you're editing. Like a vibe-check for your plate." },
+        ]
+      },
+      obese: {
+        title: "your redemption arc starts NOW 🌟",
+        items: [
+          { icon: "🩺", title: "See a Professional", text: "A doctor or registered dietitian will create a personalized plan. This is YOUR story — get the right team." },
+          { icon: "🚶", title: "Start Walking", text: "10-15 minute walks, 2x a day. No gym needed. This is literally the most underrated thing ever." },
+          { icon: "🍽️", title: "Whole Foods First", text: "Vegetables, lean proteins, complex carbs. Fill half your plate with veg. It's giving nutrition arc." },
+          { icon: "📓", title: "Food Journal", text: "Track what you eat for awareness, not shame. Knowledge is power bestie — you can't fix what you can't see." },
+          { icon: "🧠", title: "Mindset Shift", text: "This is a health journey, not a punishment. Small wins stack up. One better choice at a time. No cap." },
+          { icon: "🫶", title: "Find Your People", text: "Community, accountability, a friend who gets it. You weren't meant to do this alone and you don't have to." },
+        ]
+      }
+    };
+
+    function getBmiCategory(bmi) {
+      if (bmi < 18.5) return 'underweight';
+      if (bmi < 25) return 'normal';
+      if (bmi < 30) return 'overweight';
+      return 'obese';
+    }
+
+    function getMeterPos(bmi) {
+      // map bmi 14-40 to 0-100%
+      const min = 14, max = 40;
+      return Math.min(Math.max(((bmi - min) / (max - min)) * 100, 2), 98);
+    }
+
+    const ACCENT = {
+      underweight: '#06b6d4',
+      normal: '#10b981',
+      overweight: '#fbbf24',
+      obese: '#ef4444',
+    };
+
+    const CAT_LABELS = {
+      underweight: 'underweight ✦',
+      normal: 'healthy & thriving ✦',
+      overweight: 'a lil over ✦',
+      obese: 'obese ✦',
+    };
+
+    function showResult(bmi, age, weightKg, heightM) {
+      const cat = getBmiCategory(bmi);
+      const accent = ACCENT[cat];
+
+      // set accent var
+      document.querySelector('.result').style.setProperty('--accent-color', accent);
+      document.getElementById('result-hero').style.background =
+        `radial-gradient(ellipse at top, ${accent}22 0%, transparent 70%)`;
+
+      // bmi number
+      document.getElementById('bmi-display').textContent = bmi.toFixed(1);
+      document.getElementById('bmi-cat').textContent = CAT_LABELS[cat];
+
+      // meter
+      setTimeout(() => {
+        document.getElementById('meter-dot').style.left = getMeterPos(bmi) + '%';
+      }, 100);
+
+      // compliment
+      const pool = COMPLIMENTS[cat];
+      const msg = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('vibe-tag').textContent = cat === 'normal' ? '✦ queen behavior ✦' : '✦ real talk ✦';
+      document.getElementById('compliment-text').textContent = msg;
+
+      // plan
+      if (cat === 'normal') {
+        document.getElementById('plan-box').style.display = 'none';
+        launchConfetti();
+      } else {
+        const plan = PLANS[cat];
+        document.getElementById('plan-title').textContent = plan.title;
+        const container = document.getElementById('plan-items');
+        container.innerHTML = plan.items.map(item => `
+          <div class="plan-item">
+            <div class="plan-icon">${item.icon}</div>
+            <div class="plan-text"><strong>${item.title}</strong>${item.text}</div>
+          </div>
+        `).join('');
+        document.getElementById('plan-box').style.display = 'block';
+      }
+
+      const resultEl = document.getElementById('result');
+      resultEl.classList.add('show');
+      setTimeout(() => resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+
+    function reset() {
+      document.getElementById('result').classList.remove('show');
+      document.getElementById('age').value = '';
+      document.getElementById('height-cm').value = '';
+      document.getElementById('height-ft').value = '';
+      document.getElementById('height-in').value = '';
+      document.getElementById('weight-kg').value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- mini confetti ---
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 80 + 60,
+        color: ['#ff2d78','#a855f7','#06b6d4','#fbbf24','#10b981','#f97316'][Math.floor(Math.random()*6)],
+        tilt: Math.random() * 10 - 5,
+        tiltAngle: 0,
+        tiltSpeed: Math.random() * 0.07 + 0.05,
+        speed: Math.random() * 3 + 2,
+        opacity: 1,
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frame++;
+        let active = false;
+        for (const p of pieces) {
+          if (p.y < canvas.height + 20) active = true;
+          p.tiltAngle += p.tiltSpeed;
+          p.y += p.speed;
+          p.x += Math.sin(frame * 0.02 + p.d) * 1.5;
+          p.tilt = Math.sin(p.tiltAngle) * 15;
+          if (p.y > canvas.height * 0.6) p.opacity = Math.max(0, p.opacity - 0.02);
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.tilt * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 2);
+          ctx.restore();
+        }
+        if (active) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
